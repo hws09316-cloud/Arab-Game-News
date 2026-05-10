@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arab Game News – أخبار الألعاب العربية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080b12;
+      --surface: #0f1420;
+      --card: #141928;
+      --border: #1e2840;
+      --accent: #e8b84b;
+      --accent2: #f5d07a;
+      --glow: rgba(232,184,75,0.15);
+      --red: #e84b4b;
+      --text: #e4e8f5;
+      --muted: #6a7490;
+      --light-muted: #9aa3be;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ─── TOPBAR ─── */
+    .topbar {
+      background: var(--accent);
+      color: #080b12;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-family: 'Cairo', sans-serif;
+      padding: 5px 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .topbar-ticker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      flex: 1;
+    }
+    .ticker-label {
+      background: #080b12;
+      color: var(--accent);
+      padding: 1px 10px;
+      border-radius: 3px;
+      white-space: nowrap;
+      font-size: 0.72rem;
+    }
+    .ticker-text {
+      white-space: nowrap;
+      animation: ticker 22s linear infinite;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .topbar-date { white-space: nowrap; font-size: 0.75rem; opacity: 0.8; }
+
+    /* ─── HEADER ─── */
+    header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      backdrop-filter: blur(16px);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+    .logo-text {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: -0.5px;
+    }
+    .logo-text span { color: var(--accent); }
+    .logo-sub {
+      font-size: 0.65rem;
+      color: var(--muted);
+      font-weight: 500;
+      display: block;
+      margin-top: -4px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+    nav a {
+      padding: 0 16px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--light-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* ─── HERO BANNER ─── */
+    .hero {
+      background: linear-gradient(135deg, #0d1220 0%, #0a0e1a 50%, #111828 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 2rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(232,184,75,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: auto;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(232,184,75,0.12);
+      border: 1px solid rgba(232,184,75,0.25);
+      color: var(--accent);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+    .hero-tag::before { content: '●'; font-size: 0.5rem; }
+
+    /* ─── MAIN LAYOUT ─── */
+    .main-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 2.5rem;
+    }
+
+    /* ─── ARTICLE ─── */
+    .article-header {
+      margin-bottom: 1.8rem;
+    }
+    .article-category {
+      display: inline-block;
+      background: var(--accent);
+      color: #080b12;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 3px 12px;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+    .article-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1.35;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.8rem;
+    }
+    .meta-author {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .author-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #c9952e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #080b12;
+      font-family: 'Cairo', sans-serif;
+    }
+    .author-info { line-height: 1.3; }
+    .author-name {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .author-role { font-size: 0.73rem; color: var(--muted); }
+    .meta-divider { width: 1px; height: 28px; background: var(--border); }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .meta-item svg { opacity: 0.6; }
+
+    /* ─── COVER IMAGE ─── */
+    .article-cover {
+      width: 100%;
+      aspect-ratio: 16/7;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f1a30 0%, #1a2540 40%, #0d1520 100%);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .cover-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(232,184,75,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(80,120,255,0.05) 0%, transparent 40%);
+    }
+    .cover-logo-big {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .cover-logo-big .big-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--accent);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin: 0 auto 1rem;
+      box-shadow: 0 0 40px rgba(232,184,75,0.3);
+    }
+    .cover-logo-big .cover-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: #fff;
+    }
+    .cover-logo-big .cover-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .cover-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(10,12,20,0.85);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      color: var(--light-muted);
+    }
+    .cover-badge span { color: var(--accent); font-weight: 700; }
+
+    /* ─── ARTICLE BODY ─── */
+    .article-body {
+      font-size: 1.05rem;
+      line-height: 1.95;
+      color: #cdd3e8;
+    }
+    .article-body p {
+      margin-bottom: 1.4rem;
+    }
+    .article-body p:first-child::first-letter {
+      float: right;
+      font-size: 3.2rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 0.8;
+      margin-left: 10px;
+      margin-top: 4px;
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(232,184,75,0.07), rgba(232,184,75,0.03));
+      border: 1px solid rgba(232,184,75,0.2);
+      border-right: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.8rem 0;
+      font-size: 1rem;
+      color: var(--text);
+      font-style: italic;
+    }
+    .highlight-box strong {
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    /* ─── TAGS ─── */
+    .article-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .tag {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--light-muted);
+      font-size: 0.78rem;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .tag:hover { background: rgba(232,184,75,0.1); border-color: var(--accent); color: var(--accent); }
+
+    /* ─── SHARE ─── */
+    .share-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 1.8rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .share-label {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .share-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .share-btn:hover { background: rgba(232,184,75,0.1); border-color: var(--accent); }
+
+    /* ─── SIDEBAR ─── */
+    .sidebar { display: flex; flex-direction: column; gap: 1.8rem; }
+
+    .sidebar-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .sidebar-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+    .sidebar-header .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* Channel Info Card */
+    .channel-card {
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .channel-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a2b50, #2a3f6e);
+      border: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      font-size: 1.8rem;
+    }
+    .channel-name {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .channel-handle {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .channel-platform {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.75rem;
+      color: var(--light-muted);
+      margin-bottom: 14px;
+    }
+    .channel-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .stat-number {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    .stat-label { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+
+    /* Related news */
+    .related-item {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .related-item:last-child { border-bottom: none; }
+    .related-item:hover { background: rgba(255,255,255,0.02); }
+    .related-thumb {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1a2540, #0f1a30);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      border: 1px solid var(--border);
+    }
+    .related-info { flex: 1; }
+    .related-title {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+    .related-date { font-size: 0.72rem; color: var(--muted); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+      padding: 2rem;
+      text-align: center;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: auto;
+    }
+    .footer-logo {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-text { font-size: 0.8rem; color: var(--muted); }
+    .footer-divider { border: none; border-top: 1px solid var(--border); margin: 1.2rem 0; }
+    .footer-bottom {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 860px) {
+      .main-wrap { grid-template-columns: 1fr; }
+      nav { display: none; }
+      .article-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-ticker">
+    <span class="ticker-label">🔴 عاجل</span>
+    <span class="ticker-text">One Hsn يرسّخ حضوره في مجتمع One State RP العربي &nbsp;•&nbsp; أخبار الألعاب العربية على مدار الساعة &nbsp;•&nbsp; تابع آخر تحديثات الألعاب عبر Arab Game News</span>
+  </div>
+  <span class="topbar-date">الأحد، 10 مايو 2026</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">🎮</div>
+      <div>
+        <div class="logo-text"><span>Arab</span> Game News</div>
+        <span class="logo-sub">أخبار الألعاب العربية</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#">الرئيسية</a>
+      <a href="#" class="active">أخبار</a>
+      <a href="#">مراجعات</a>
+      <a href="#">مجتمعات</a>
+      <a href="#">مقاطع</a>
+      <a href="#">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- ARTICLE COLUMN -->
+  <main>
+    <div class="article-header">
+      <span class="article-category">مجتمعات الألعاب</span>
+      <h1 class="article-title">One Hsn – الحساب الذي يبسّط One State RP للاعبين العرب</h1>
+    </div>
+
+    <!-- META -->
+    <div class="article-meta">
+      <div class="meta-author">
+        <div class="author-avatar">AG</div>
+        <div class="author-info">
+          <div class="author-name">فريق التحرير</div>
+          <div class="author-role">Arab Game News</div>
+        </div>
+      </div>
+      <div class="meta-divider"></div>
+      <div class="meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        الأحد، 10 مايو 2026
+      </div>
+      <div class="meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        قراءة 3 دقائق
+      </div>
+      <div class="meta-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        One State RP
+      </div>
+    </div>
+
+    <!-- COVER -->
+    <div class="article-cover">
+      <div class="cover-bg-pattern"></div>
+      <div class="cover-logo-big">
+        <div class="big-icon">🎮</div>
+        <div class="cover-title">One Hsn</div>
+        <div class="cover-sub">@15j3o على TikTok</div>
+      </div>
+      <div class="cover-badge">المنصة: <span>TikTok</span> &nbsp;|&nbsp; المجتمع: <span>One State RP</span></div>
+    </div>
+
+    <!-- BODY -->
+    <div class="article-body">
+      <p>
+        في الفترة الأخيرة برزت صفحة <strong>One Hsn</strong> على منصة TikTok عبر الحساب <strong>@15j3o</strong> كأحد الحسابات النشطة داخل مجتمع One State RP، من خلال تقديم محتوى يعتمد على الشروحات المباشرة والمعلومات العملية التي يحتاجها اللاعبون بشكل يومي.
+      </p>
+
+      <div class="highlight-box">
+        <strong>One Hsn</strong> يركّز على تبسيط تفاصيل اللعبة وشرح الأنظمة والمهام وآليات اللعب المختلفة، وهو ما جعل محتواه وجهةً أساسية لكثير من اللاعبين داخل المجتمع العربي.
+      </div>
+
+      <p>
+        يركّز الحساب على تبسيط تفاصيل اللعبة وشرح الأنظمة والمهام وآليات اللعب المختلفة، الأمر الذي ساعد عدداً كبيراً من اللاعبين، خصوصاً الجدد، على فهم اللعبة بشكل أسرع وتجاوز كثير من العقبات التي قد تواجههم داخل السيرفرات.
+      </p>
+
+      <p>
+        ويتميّز محتوى <strong>One Hsn</strong> عبر الحساب <strong>@15j3o</strong> بأنه موجّه للفائدة أولاً، حيث يقدّم شروحات واضحة حول التحديثات، وأساليب اللعب، وطريقة التعامل مع بعض التفاصيل التي قد تبدو معقّدة لدى جزء من مجتمع اللعبة.
+      </p>
+
+      <p>
+        ومع اتساع قاعدة اللاعبين العرب في <strong>One State RP</strong>، أصبحت الحسابات التي تقدّم محتوى تعليمي وإرشادي ذات أهمية واضحة، ويُعد حساب <strong>@15j3o</strong> من الحسابات التي نجحت في بناء حضور ملحوظ عبر محتوى يهدف إلى إفادة المجتمع وتقديم معلومات مبسطة ونافعة للاعبين.
+      </p>
+    </div>
+
+    <!-- TAGS -->
+    <div class="article-tags">
+      <span class="tag"># One State RP</span>
+      <span class="tag"># One Hsn</span>
+      <span class="tag"># TikTok</span>
+      <span class="tag"># ألعاب عربية</span>
+      <span class="tag"># مجتمع الألعاب</span>
+      <span class="tag"># شروحات</span>
+    </div>
+
+    <!-- SHARE -->
+    <div class="share-row">
+      <span class="share-label">شارك المقال:</span>
+      <div class="share-btn" title="تويتر">🐦</div>
+      <div class="share-btn" title="واتساب">💬</div>
+      <div class="share-btn" title="تيلغرام">✈️</div>
+      <div class="share-btn" title="نسخ الرابط">🔗</div>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Channel Info -->
+    <div class="sidebar-section">
+      <div class="sidebar-header">
+        <div class="dot"></div>
+        معلومات الحساب
+      </div>
+      <div class="channel-card">
+        <div class="channel-avatar">🎮</div>
+        <div class="channel-name">One Hsn</div>
+        <div class="channel-handle">@15j3o</div>
+        <div class="channel-platform">📱 TikTok</div>
+        <div class="channel-stats">
+          <div class="stat-box">
+            <div class="stat-number">One State</div>
+            <div class="stat-label">المجتمع</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num
